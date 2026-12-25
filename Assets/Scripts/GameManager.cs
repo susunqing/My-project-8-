@@ -1,6 +1,15 @@
+using LitJson;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+
+
+
+
+
+
+
+
 
 public class GameManager : MonoBehaviour
 {
@@ -43,10 +52,108 @@ public class GameManager : MonoBehaviour
     //系统设置
     public float volume;
     public float joystickSize;
+
+    //玩家数据
+    public List<WeaponProperties> weaponPropertiesList;
+
+
     private void Awake()
     {
         Instance = this;
         DontDestroyOnLoad(gameObject);
+        weaponPropertiesList = new List<WeaponProperties>()
+        {
+            //Pistol
+            new WeaponProperties()
+            {
+                minInaccuracy=5,
+                attackCD=0.2f,
+                recoilForce=4.0f,
+                destabilization=3,
+                aimingDeSpeed=15.0f,
+                maxInaccuracy=16,
+                magazine=12,
+                totalBullects=150,
+                reload=0.7f,
+                weight=1.0f,
+                repulsion=5
+            },
+            //AK
+               new WeaponProperties()
+            {
+                minInaccuracy=4,
+                attackCD=0.12f,
+                recoilForce=2.0f,
+                destabilization=5,
+                aimingDeSpeed=9f,
+                maxInaccuracy=17,
+                magazine=30,
+                totalBullects=120,
+                reload=2f,
+                weight=3.0f,
+                repulsion=6
+            },
+               //MG
+                  new WeaponProperties()
+            {
+                minInaccuracy=8,
+                attackCD=0.1f,
+                recoilForce=1.4f,
+                destabilization=4,
+                aimingDeSpeed=8f,
+                maxInaccuracy=18,
+                magazine=100,
+                totalBullects=200,
+                reload=6f,
+                weight=5.0f,
+                repulsion=6
+            },
+                  //Snipe
+                     new WeaponProperties()
+            {
+                minInaccuracy=2,
+                attackCD=1.2f,
+                recoilForce=12.0f,
+                destabilization=10,
+                aimingDeSpeed=6.5f,
+                maxInaccuracy=20,
+                magazine=8,
+                totalBullects=30,
+                reload=2.5f,
+                weight=6.0f,
+                repulsion=30
+            },
+                     //Shotgun
+                        new WeaponProperties()
+            {
+                minInaccuracy=15,
+                attackCD=0.5f,
+                recoilForce=4.0f,
+                destabilization=3,
+                aimingDeSpeed=7f,
+                maxInaccuracy=20,
+                magazine=2,
+                totalBullects=40,
+                reload=1.2f,
+                weight=1.5f,
+                repulsion=7
+            },
+                        //Crossbow
+                           new WeaponProperties()
+            {
+                minInaccuracy=3,
+                attackCD=0.5f,
+                recoilForce=3.0f,
+                destabilization=4,
+                aimingDeSpeed=6f,
+                maxInaccuracy=10,
+                magazine=20,
+                totalBullects=60,
+                reload=2.5f,
+                weight=2.0f,
+                repulsion=15
+            }
+        };
     }
 
     /// <summary>
@@ -84,5 +191,11 @@ public class GameManager : MonoBehaviour
         {
             joystickSize = 0.3f;
         }
+    }
+    //存储json数据
+    private void SaveByJson()
+    {
+        string filePath = Application.streamingAssetsPath + "WeaponProperties.json";
+        string saveJson = JsonMapper.ToJson(weaponPropertiesList);
     }
 }
